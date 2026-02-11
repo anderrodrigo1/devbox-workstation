@@ -16,7 +16,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: devbox:latest
+    image: ghcr.io/anderrodrigo1/devbox-workstation:main
     container_name: devbox
     hostname: devbox
     stdin_open: true # -i (interactive)
