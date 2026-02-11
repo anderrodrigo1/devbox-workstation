@@ -1,0 +1,139 @@
+# ============================================================================
+# DevBox - Configuração do Git
+# ============================================================================
+# Este é um template. Personalize com seus dados após iniciar o container.
+# ============================================================================
+
+[user]
+    # Descomente e preencha com seus dados:
+    # name = Seu Nome
+    # email = seu.email@exemplo.com
+
+[core]
+    editor = vim
+    pager = delta
+    autocrlf = input
+    whitespace = fix,-indent-with-non-tab,trailing-space,cr-at-eol
+    excludesfile = ~/.gitignore_global
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = true
+
+[push]
+    default = current
+    autoSetupRemote = true
+
+[fetch]
+    prune = true
+
+[merge]
+    conflictstyle = diff3
+    ff = false
+
+[diff]
+    colorMoved = default
+
+[rebase]
+    autoStash = true
+
+# ============================================================================
+# Delta (pager para diff bonito)
+# ============================================================================
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    navigate = true
+    line-numbers = true
+    side-by-side = true
+    syntax-theme = Dracula
+
+# ============================================================================
+# Aliases
+# ============================================================================
+[alias]
+    # Status e log
+    s = status -sb
+    l = log --oneline -20
+    lg = log --oneline --graph --all -30
+    ll = log --pretty=format:'%C(yellow)%h%Creset %s %C(cyan)<%an>%Creset %C(green)(%cr)%Creset'
+    last = log -1 HEAD --stat
+
+    # Branches
+    br = branch -v
+    bra = branch -av
+    co = checkout
+    cb = checkout -b
+    bd = branch -d
+    bD = branch -D
+
+    # Commits
+    c = commit
+    cm = commit -m
+    ca = commit --amend
+    can = commit --amend --no-edit
+
+    # Staging
+    a = add
+    aa = add --all
+    ap = add --patch
+    unstage = reset HEAD --
+
+    # Diffs
+    d = diff
+    ds = diff --staged
+    dt = difftool
+
+    # Remotes
+    p = push
+    pf = push --force-with-lease
+    pl = pull
+    f = fetch --all --prune
+
+    # Stash
+    st = stash
+    stl = stash list
+    stp = stash pop
+    sta = stash apply
+    std = stash drop
+
+    # Utilitários
+    undo = reset --soft HEAD~1
+    uncommit = reset HEAD~1 --mixed
+    wip = !git add -A && git commit -m "WIP"
+    aliases = config --get-regexp alias
+    contributors = shortlog -sn --no-merges
+
+    # Limpeza
+    cleanup = !git branch --merged | grep -v '\\*\\|main\\|master\\|develop' | xargs -n 1 git branch -d
+
+# ============================================================================
+# Cores
+# ============================================================================
+[color]
+    ui = auto
+
+[color "branch"]
+    current = yellow reverse
+    local = yellow
+    remote = green
+
+[color "diff"]
+    meta = yellow bold
+    frag = magenta bold
+    old = red bold
+    new = green bold
+
+[color "status"]
+    added = green
+    changed = yellow
+    untracked = cyan
+
+# ============================================================================
+# Credenciais
+# ============================================================================
+[credential]
+    helper = cache --timeout=3600

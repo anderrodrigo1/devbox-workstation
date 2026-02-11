@@ -1,0 +1,25 @@
+# Docker
+.dockerignore
+docs/
+*.log
+
+# Workspace / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Brain / App Data (Antigravity)
+.gemini/
+brain/
+
+# Temporary
+tmp/
+*.deb
+*.zip
+*.tar.gz
+*.tbz

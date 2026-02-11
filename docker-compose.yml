@@ -1,0 +1,76 @@
+# ============================================================================
+# DevBox - Docker Compose para uso local
+# ============================================================================
+# Uso:
+#   docker-compose up -d                    # Inicia em background
+#   docker-compose exec devbox bash         # Abre shell no container
+#   docker-compose logs -f devbox           # Vê logs
+#   docker-compose down                     # Para e remove
+#
+# VS Code Server:
+#   Acesse http://localhost:8080 no navegador
+# ============================================================================
+
+services:
+  devbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: devbox:latest
+    container_name: devbox
+    hostname: devbox
+    stdin_open: true # -i (interactive)
+    tty: true # -t (tty)
+    restart: unless-stopped
+
+    # Portas
+    ports:
+      # VS Code Server
+      - "8080:8080"
+      # Portas extras para desenvolvimento (descomente se precisar)
+      # - "3000:3000"  # React/Next.js
+      # - "5000:5000"  # Flask
+      # - "8000:8000"  # Django/FastAPI
+
+      # Volumes para persistência
+    volumes:
+      # Projetos - monte sua pasta de projetos aqui
+      - /mnt/c/Users/F8046053/Documents/Projetos:/home/anderson/projects
+
+      # SSH keys (somente leitura)
+      - ~/.ssh:/home/anderson/.ssh:ro
+
+      # Git config do host (opcional)
+      # - ~/.gitconfig:/home/anderson/.gitconfig:ro
+
+      # Persistir histórico do shell e atuin
+      - devbox_history:/home/anderson/.local/share
+
+      # Persistir configurações do code-server
+      - devbox_vscode:/home/anderson/.config/code-server
+
+      # Persistir extensões VS Code
+      - devbox_vscode_extensions:/home/anderson/.local/share/code-server
+
+    # Variáveis de ambiente
+    environment:
+      - TERM=xterm-256color
+      - COLORTERM=truecolor
+      - TZ=America/Sao_Paulo
+      # Senha do code-server (mude para produção!)
+      - PASSWORD=devbox123
+
+    # Rede
+    network_mode: host
+    # Limites de recursos (opcional, descomente se necessário)
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '4'
+    #       memory: 8G
+
+    # Volumes nomeados para persistência
+volumes:
+  devbox_history:
+  devbox_vscode:
+  devbox_vscode_extensions:
